@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Constellation — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ef4f774a35315===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#000000',
+        'on-surface': '#EDEDED',
+        'surface-card': '#0A0A0A',
+        'on-surface-card': '#EDEDED',
+        'surface-elevated': '#121212',
+        'on-surface-elevated': '#FFFFFF',
+        'primary': '#FFFFFF',
+        'on-primary': '#000000',
+        'secondary': '#141414',
+        'on-secondary': '#EDEDED',
+        'accent-cyan': '#06B6D4',
+        'on-accent-cyan': '#000000',
+        'accent-cyan-bright': '#22D3EE',
+        'on-accent-cyan-bright': '#000000',
+        'accent-teal': '#14B8A6',
+        'on-accent-teal': '#000000',
+        'muted': '#888888',
+        'subtle': '#A1A1AA',
+        'outline': '#222222',
+        'outline-hover': '#404040',
+        'status-available': '#10B981',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-2.4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'tilt-react': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tilt-react': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'tilt-react': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-grid-fade {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 85% 55% at 50% 25%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 55% at 50% 25%, #000 30%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="fixed inset-0 pointer-events-none bg-grid-fade z-0" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-md border-b border-outline">
+    <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+      <a href="../portfolio-mobile/PortfolioMobile.html" class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-sm bg-gradient-to-tr from-accent-cyan to-accent-teal" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-on-surface">Tofik Abdulkerim</span>
+      </a>
+      <a href="../portfolio-mobile/PortfolioMobile.html#skills" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-card border border-outline font-label text-label-sm text-subtle">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_back</span>
+        <span>Portfolio</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 min-h-screen px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+    <div>
+      <span class="font-label text-label-sm text-accent-cyan block mb-1">STACK &amp; CONNECTIONS</span>
+      <h1 class="font-display text-display-lg-mobile text-on-surface">Skills Constellation</h1>
+      <p class="font-body text-body-sm text-subtle mt-1">Tap any skill tag to inspect linked projects.</p>
+    </div>
+
+    <!-- Clean Flat Tag-Grid Fallback -->
+    <div class="p-gutter-md rounded-md bg-surface-card border border-outline flex flex-col gap-gutter-md">
+      <div>
+        <span class="font-label text-label-sm text-subtle block mb-gutter-xs">LANGUAGES</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-skill="TypeScript" class="m-skill px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">TypeScript</button>
+          <button type="button" data-skill="Python" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">Python</button>
+          <button type="button" data-skill="C++" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">C++</button>
+        </div>
+      </div>
+      <div class="border-t border-outline pt-gutter-sm">
+        <span class="font-label text-label-sm text-subtle block mb-gutter-xs">FRONTEND &amp; BACKEND</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-skill="React" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">React</button>
+          <button type="button" data-skill="Next.js" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">Next.js</button>
+          <button type="button" data-skill="Node.js" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">Node.js</button>
+          <button type="button" data-skill="MongoDB" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">MongoDB</button>
+        </div>
+      </div>
+      <div class="border-t border-outline pt-gutter-sm">
+        <span class="font-label text-label-sm text-subtle block mb-gutter-xs">ML / DATA</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-skill="scikit-learn" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">scikit-learn</button>
+          <button type="button" data-skill="XGBoost" class="m-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm">XGBoost</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Inspector Card -->
+    <section class="p-gutter-md rounded-md bg-surface-card border border-outline flex flex-col gap-gutter-sm">
+      <span class="font-label text-label-sm text-accent-cyan">LINKED PROJECTS</span>
+      <h2 id="m-skill-title" class="font-title text-title-lg text-on-surface">TypeScript</h2>
+      <p id="m-skill-projects" class="font-body text-body-sm text-subtle">Blog Application · Project Tracker</p>
+      <a href="../project-detail-mobile/ProjectDetailMobile.html" class="mt-gutter-xs inline-flex items-center justify-center min-h-[40px] rounded bg-surface-elevated border border-outline font-label text-label-md text-on-surface">Open project detail ↗</a>
+    </section>
+
+    <footer class="py-gutter-md border-t border-outline text-center mt-auto">
+      <span class="font-label text-label-sm text-subtle">© 2026 TOFIK ABDULKERIM · OBSIDIAN GRID</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var map = {
+        'TypeScript': 'Blog Application · Project Tracker',
+        'Python': 'Insurance Risk Analytics (ML)',
+        'C++': 'National Competitive Programming Award (ALX)',
+        'React': 'Library Management System · Project Tracker',
+        'Next.js': 'Blog Application',
+        'Node.js': 'Library Management System · Project Tracker',
+        'MongoDB': 'Library Management System (MERN)',
+        'scikit-learn': 'Insurance Risk Analytics (ML)',
+        'XGBoost': 'Insurance Risk Analytics (ML)'
+      };
+      document.querySelectorAll('.m-skill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var s = btn.getAttribute('data-skill');
+          document.querySelectorAll('.m-skill').forEach(function (b) {
+            b.className = 'm-skill px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline text-subtle font-label text-label-sm';
+          });
+          btn.className = 'm-skill px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-label text-label-sm';
+          document.getElementById('m-skill-title').textContent = s;
+          document.getElementById('m-skill-projects').textContent = map[s] || '';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

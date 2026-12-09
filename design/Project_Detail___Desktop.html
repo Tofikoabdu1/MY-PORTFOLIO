@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Detail — Tofik Abdulkerim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ef4f774a35315===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#000000',
+        'on-surface': '#EDEDED',
+        'surface-card': '#0A0A0A',
+        'on-surface-card': '#EDEDED',
+        'surface-elevated': '#121212',
+        'on-surface-elevated': '#FFFFFF',
+        'primary': '#FFFFFF',
+        'on-primary': '#000000',
+        'secondary': '#141414',
+        'on-secondary': '#EDEDED',
+        'accent-cyan': '#06B6D4',
+        'on-accent-cyan': '#000000',
+        'accent-cyan-bright': '#22D3EE',
+        'on-accent-cyan-bright': '#000000',
+        'accent-teal': '#14B8A6',
+        'on-accent-teal': '#000000',
+        'muted': '#888888',
+        'subtle': '#A1A1AA',
+        'outline': '#222222',
+        'outline-hover': '#404040',
+        'status-available': '#10B981',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-2.4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'tilt-react': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tilt-react': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'tilt-react': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-grid-fade {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+    }
+    .stage-3d-wrap {
+      perspective: 1400px;
+    }
+    .stage-3d-assembly {
+      transform-style: preserve-3d;
+      transition: transform 250ms ease-out;
+    }
+    .layer-base {
+      transform: translateZ(0px);
+      transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .layer-browser {
+      transform: translateZ(24px);
+      transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .layer-hud {
+      transform: translateZ(48px);
+      transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .is-exploded .layer-base {
+      transform: translateZ(-20px) translateY(14px);
+    }
+    .is-exploded .layer-browser {
+      transform: translateZ(40px) translateY(-10px);
+    }
+    .is-exploded .layer-hud {
+      transform: translateZ(85px) translateY(-22px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-cyan-bright selection:text-on-accent-cyan-bright">
+
+  <div class="fixed inset-0 pointer-events-none bg-grid-fade z-0" aria-hidden="true"></div>
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="../portfolio-desktop/PortfolioDesktop.html" class="flex items-center gap-gutter-sm rounded-sm px-gutter-xs py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright">
+        <span class="w-2.5 h-2.5 rounded-sm bg-gradient-to-tr from-accent-cyan to-accent-teal" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-on-surface tracking-tight">Tofik Abdulkerim</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../portfolio-desktop/PortfolioDesktop.html#work" class="font-body text-body-sm text-on-surface transition-colors duration-state-change">Work</a>
+        <a href="../portfolio-desktop/PortfolioDesktop.html#about" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="../skills-constellation-desktop/SkillsConstellationDesktop.html" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Skills</a>
+        <a href="../portfolio-desktop/PortfolioDesktop.html#contact" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline">
+        <span class="w-2 h-2 rounded-full bg-status-available" aria-hidden="true"></span>
+        <span class="font-label text-label-md text-on-surface">Available for work</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 min-h-screen max-w-[1200px] mx-auto px-gutter-xl py-gutter-xl">
+
+    <!-- Contextual Back & Project Switcher Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+      <a href="../portfolio-desktop/PortfolioDesktop.html#work" class="inline-flex items-center gap-gutter-sm font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Back to Work</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Select project">
+        <button type="button" data-project="library" class="proj-tab px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Library System</button>
+        <button type="button" data-project="insurance" class="proj-tab px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Insurance ML</button>
+        <button type="button" data-project="blog" class="proj-tab px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Blog App</button>
+        <button type="button" data-project="tracker" class="proj-tab px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Project Tracker</button>
+      </div>
+    </div>
+
+    <!-- Header & Primary Actions -->
+    <section class="pt-gutter-xl pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+        <span id="proj-category" class="font-label text-label-md text-accent-cyan">MERN · FULL STACK ARCHITECTURE</span>
+        <h1 id="proj-title" class="font-display text-display-lg text-on-surface text-balance">Library Management System</h1>
+        <p id="proj-summary" class="font-body text-body-lg text-subtle max-w-prose text-pretty">
+          Full-stack catalog, automated circulation workflows, and role-based access control engineered for fast indexed search and zero-conflict loan tracking.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-gutter-sm">
+        <a href="https://github.com" target="_blank" rel="noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:border-outline-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View source ↗</span>
+        </a>
+        <a href="#preview-stage" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Live demo ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3D Layered Preview Stage -->
+    <section id="preview-stage" class="relative rounded-lg border border-outline bg-surface-card p-gutter-xl overflow-hidden">
+      <div class="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[640px] h-[240px] rounded-full opacity-25 blur-3xl bg-gradient-to-r from-accent-cyan to-accent-teal" aria-hidden="true"></div>
+
+      <div class="flex items-center justify-between mb-gutter-lg relative z-10">
+        <span class="font-label text-label-md text-subtle">INTERACTIVE 3D PREVIEW · MOVE CURSOR TO TILT</span>
+        <button id="toggle-explode-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface border border-outline font-label text-label-md text-on-surface hover:border-outline-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent-cyan" aria-hidden="true">layers</span>
+          <span id="explode-label">Separate 3D planes</span>
+        </button>
+      </div>
+
+      <div class="stage-3d-wrap py-gutter-lg">
+        <div id="stage-3d-assembly" class="stage-3d-assembly relative max-w-4xl mx-auto">
+          <!-- Glowing Base Plane -->
+          <div class="layer-base absolute inset-x-8 -bottom-4 h-12 rounded-lg bg-gradient-to-r from-accent-cyan/20 via-accent-cyan-bright/15 to-accent-teal/20 border border-outline blur-sm" aria-hidden="true"></div>
+
+          <!-- Floating Browser Mockup Plane -->
+          <div class="layer-browser relative rounded-md border border-outline bg-surface overflow-hidden">
+            <div class="h-9 px-gutter-md bg-surface-elevated border-b border-outline flex items-center justify-between">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-hover"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-hover"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline-hover"></span>
+              </div>
+              <span id="proj-url" class="font-label text-label-sm text-subtle">library.tofik.dev</span>
+              <span class="font-label text-label-sm text-accent-cyan">HTTPS · TLS 1.3</span>
+            </div>
+            <img id="proj-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBAj5plAqd2qGBYIFs-Niv-kHhsTbZn6N1bl_66jX-nMPyAMKLw2ujAdQPVY-R6bvXDtHLuQ1-4X8pHc64GHaCW0LBggS6FPqPR3TxAY9BFoMs-cWBn-6jdOVo8ipYlZ4AHK5MFbaopFenDcAQkPDhR8eeTro_ElrCFMtH-aUfIYHZTZHBlWIrUbmTJdTecucOOfqn4DahCx8uFOIbuJ93pg7bMWcn6FEa265BIvtVx4K0ibLh7g360aps" alt="Library Management System 3D browser preview" class="w-full h-[420px] object-cover" data-stitch-original-src="03bcf00635b5fcd5===../../images/proj_library_mern.jpg">
+          </div>
+
+          <!-- Foreground HUD Plane -->
+          <div class="layer-hud absolute -bottom-3 right-gutter-lg px-gutter-md py-gutter-sm rounded bg-surface-card/95 backdrop-blur-md border border-outline flex items-center gap-gutter-lg">
+            <div>
+              <span class="font-label text-label-sm text-subtle block">LATENCY P95</span>
+              <span id="proj-metric-1" class="font-label text-label-lg text-on-surface tabular-nums">18 ms</span>
+            </div>
+            <div class="w-px h-7 bg-outline" aria-hidden="true"></div>
+            <div>
+              <span class="font-label text-label-sm text-subtle block">TEST COVERAGE</span>
+              <span id="proj-metric-2" class="font-label text-label-lg text-accent-cyan tabular-nums">94.2%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Stack Bento -->
+    <section class="py-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+      <article class="lg:col-span-7 p-gutter-lg rounded-md bg-surface-card border border-outline flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-subtle">ARCHITECTURE &amp; ENGINEERING DECISIONS</span>
+        <h2 class="font-headline text-headline-md text-on-surface">Built for predictable throughput.</h2>
+        <p id="proj-arch" class="font-body text-body-md text-subtle text-pretty">
+          Designed around atomic circulation transactions in MongoDB, compound text indexes for sub-20ms catalog queries, and stateless JWT role-based access control separating librarian, student, and admin workflows.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline">
+          <div>
+            <h3 class="font-title text-title-md text-on-surface mb-1">Data Integrity</h3>
+            <p class="font-body text-body-sm text-subtle">Optimistic concurrency checks prevent double-checkout race conditions under concurrent requests.</p>
+          </div>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface mb-1">API Restraint</h3>
+            <p class="font-body text-body-sm text-subtle">Schema-validated REST endpoints with cursor pagination and deterministic error envelopes.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="lg:col-span-5 p-gutter-lg rounded-md bg-surface-card border border-outline flex flex-col justify-between gap-gutter-lg">
+        <div>
+          <span class="font-label text-label-md text-subtle block mb-gutter-md">TECH STACK</span>
+          <div id="proj-tags" class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle">MongoDB</span>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle">Express</span>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle">React</span>
+            <span class="px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle">Node.js</span>
+          </div>
+        </div>
+
+        <div class="border-t border-outline pt-gutter-md flex items-center justify-between">
+          <span class="font-label text-label-sm text-subtle">STATUS</span>
+          <span class="font-label text-label-md text-accent-cyan">Production Ready</span>
+        </div>
+      </article>
+    </section>
+
+    <footer class="py-gutter-xl border-t border-outline flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-sm text-subtle">© 2026 TOFIK ABDULKERIM · OBSIDIAN GRID</span>
+      <span class="font-label text-label-sm text-subtle">3D DEPTH STAGE · LAYER SEPARATION</span>
+    </footer>
+  </main>
+
+  <script data-stitch-original-script="03bcf00635b5fcd5===../../images/proj_library_mern.jpg|||d9d80024c54a7ecc===../../images/proj_insurance_ml.jpg|||d6a2894e7e83c15f===../../images/proj_blog_app.jpg|||7afd55708c5e58c7===../../images/proj_project_tracker.jpg">
+    (function () {
+      var projects = {
+        library: {
+          category: 'MERN · FULL STACK ARCHITECTURE',
+          title: 'Library Management System',
+          summary: 'Full-stack catalog, automated circulation workflows, and role-based access control engineered for fast indexed search and zero-conflict loan tracking.',
+          url: 'library.tofik.dev',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBAj5plAqd2qGBYIFs-Niv-kHhsTbZn6N1bl_66jX-nMPyAMKLw2ujAdQPVY-R6bvXDtHLuQ1-4X8pHc64GHaCW0LBggS6FPqPR3TxAY9BFoMs-cWBn-6jdOVo8ipYlZ4AHK5MFbaopFenDcAQkPDhR8eeTro_ElrCFMtH-aUfIYHZTZHBlWIrUbmTJdTecucOOfqn4DahCx8uFOIbuJ93pg7bMWcn6FEa265BIvtVx4K0ibLh7g360aps',
+          m1: '18 ms',
+          m2: '94.2%',
+          arch: 'Designed around atomic circulation transactions in MongoDB, compound text indexes for sub-20ms catalog queries, and stateless JWT role-based access control separating librarian, student, and admin workflows.',
+          tags: ['MongoDB', 'Express', 'React', 'Node.js']
+        },
+        insurance: {
+          category: 'MACHINE LEARNING · ACTUARIAL ANALYTICS',
+          title: 'Insurance Risk Analytics',
+          summary: 'Predictive claim-severity modeling, actuarial feature engineering, and risk segmentation pipeline with calibrated gradient-boosted trees.',
+          url: 'risk-ml.tofik.dev',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCb5lwDtvqYLhYIJMOovNuoVB0ZmzJnYGmXbotuHffBYwFrRPbj5PvrPShI3LIzkPQz0LXx0-gqH2s5uXToYI1xZOEVkdy9gauRV-0igj8QlJh50daqUhrlU-ftfz1P54a2ZXKqPDdIZ-4FAbeyxtKwWbj3AFDnGUiOOm-Gc8ya_T0Vg2tgnfhgqe2_cU7VzBeCieI54BdbCZFwWqiOWupIi1N6YpNIe_205HkKHVqWttGmCUYZ9KUUvwQ',
+          m1: '0.89 AUC',
+          m2: '1.2M rows',
+          arch: 'Built a reproducible scikit-learn and XGBoost training pipeline with stratified cross-validation, SHAP explainability outputs, and automated drift checks.',
+          tags: ['Python', 'scikit-learn', 'XGBoost', 'Pandas']
+        },
+        blog: {
+          category: 'WEB · TECHNICAL PUBLISHING',
+          title: 'Blog Application',
+          summary: 'Minimalist technical publishing platform with split-pane Markdown authoring, server-rendered syntax highlighting, and clean typographic hierarchy.',
+          url: 'notes.tofik.dev',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDjJ-Y9_A6-anykakiLgg5yHLEASV9JGEgZBYukjXkXwDnbHRAEja0MP1Mldpl7Ga6w_sDHo3ZdBW4PQmfeu-QVXN2pLmbiFe4GpBRDrkm-nPqWcLLbA0GeO738Ys6yWxxwn3tU3xximvtgIUU-sMEPwGOdhaUYUQ42Z4DWlddwt2MHjQXh1CeSrTzzM49jaQtpOKT5PUaMYF59ZaiPVyaAvn4yPHvubLLCel404E4JWtJM47RHmw',
+          m1: '99 LCP',
+          m2: '0 KB JS',
+          arch: 'Server-first Next.js App Router architecture backed by PostgreSQL, delivering static-cached reading pages and instant draft previews.',
+          tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS']
+        },
+        tracker: {
+          category: 'PRODUCTIVITY · REAL-TIME SYNC',
+          title: 'Project Tracker',
+          summary: 'Keyboard-first issue triage, sprint velocity tracking, and real-time team status updates inspired by modern developer issue trackers.',
+          url: 'tracker.tofik.dev',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBfdqJWIf1SllR9ygV6WD8RYkai1yBsc7nGPXwGIFLrO4vVun2df1j09LyVYFK4x1_c3CpbM6I7WjIaM1kQqnU0kCCoNdOBK9uedDzJceaDyH-TDGJmg2CfWrmTR_SASHTnnJ1oD9NIdZcXmmg1sEmaGb8GK9fUCQSiRCLTVxtI-o6buzbTsFMTrYSyj3KsYLcDpD24-OdJRz6ZQAsuxseeVcMcOrX7TUgOyY_7ICBjwYlm2AMmGEXkpBYxS_dP',
+          m1: '12 ms sync',
+          m2: '60 FPS',
+          arch: 'Optimistic UI state paired with WebSocket room broadcasts and Redis pub/sub fanout so board mutations propagate instantaneously across clients.',
+          tags: ['React', 'Node.js', 'WebSockets', 'Redis']
+        }
+      };
+
+      var stage = document.getElementById('preview-stage');
+      var assembly = document.getElementById('stage-3d-assembly');
+      var explodeBtn = document.getElementById('toggle-explode-btn');
+      var explodeLabel = document.getElementById('explode-label');
+
+      if (stage && assembly) {
+        stage.addEventListener('mousemove', function (e) {
+          var rect = stage.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          assembly.style.transform = 'rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg)';
+        });
+        stage.addEventListener('mouseleave', function () {
+          assembly.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      if (explodeBtn && assembly) {
+        explodeBtn.addEventListener('click', function () {
+          var exploded = assembly.classList.toggle('is-exploded');
+          explodeBtn.setAttribute('aria-pressed', exploded ? 'true' : 'false');
+          if (explodeLabel) explodeLabel.textContent = exploded ? 'Collapse 3D planes' : 'Separate 3D planes';
+        });
+      }
+
+      document.querySelectorAll('.proj-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-project');
+          var p = projects[key];
+          if (!p) return;
+          document.querySelectorAll('.proj-tab').forEach(function (t) {
+            t.className = 'proj-tab px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.className = 'proj-tab px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+
+          document.getElementById('proj-category').textContent = p.category;
+          document.getElementById('proj-title').textContent = p.title;
+          document.getElementById('proj-summary').textContent = p.summary;
+          document.getElementById('proj-url').textContent = p.url;
+          document.getElementById('proj-image').src = p.image;
+          document.getElementById('proj-metric-1').textContent = p.m1;
+          document.getElementById('proj-metric-2').textContent = p.m2;
+          document.getElementById('proj-arch').textContent = p.arch;
+          var tagsEl = document.getElementById('proj-tags');
+          tagsEl.innerHTML = p.tags.map(function (tag) {
+            return '<span class="px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle">' + tag + '</span>';
+          }).join('');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

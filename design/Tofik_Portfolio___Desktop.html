@@ -1,0 +1,986 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tofik Abdulkerim — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ef4f774a35315===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#000000',
+        'on-surface': '#EDEDED',
+        'surface-card': '#0A0A0A',
+        'on-surface-card': '#EDEDED',
+        'surface-elevated': '#121212',
+        'on-surface-elevated': '#FFFFFF',
+        'primary': '#FFFFFF',
+        'on-primary': '#000000',
+        'secondary': '#141414',
+        'on-secondary': '#EDEDED',
+        'accent-cyan': '#06B6D4',
+        'on-accent-cyan': '#000000',
+        'accent-cyan-bright': '#22D3EE',
+        'on-accent-cyan-bright': '#000000',
+        'accent-teal': '#14B8A6',
+        'on-accent-teal': '#000000',
+        'muted': '#888888',
+        'subtle': '#A1A1AA',
+        'outline': '#222222',
+        'outline-hover': '#404040',
+        'status-available': '#10B981',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-2.4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'tilt-react': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tilt-react': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'tilt-react': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* Subtle architectural dot-grid background with radial edge fade */
+    .bg-grid-fade {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+    }
+
+    /* Perspective wireframe horizon divider */
+    .horizon-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: perspective(600px) rotateX(68deg);
+      transform-origin: center top;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 85%);
+    }
+
+    /* Radial cursor spotlight on bento & project cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(34, 211, 238, 0.12),
+        rgba(6, 182, 212, 0.05) 40%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 250ms ease-out;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 3D layered project preview separation on hover */
+    .project-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 200ms ease-out, border-color 150ms ease-out;
+    }
+    .project-preview-layer {
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-tilt-card:hover .project-preview-layer {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    /* Slow meditative 3D float for hero & contact visuals */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+
+    /* Subtle green status pulse */
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .animate-status-pulse {
+      animation: statusPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Scroll reveal states */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-status-pulse { animation: none; }
+      .reveal-section { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-cyan-bright selection:text-on-accent-cyan-bright">
+
+  <!-- Ambient dot-grid backdrop -->
+  <div class="fixed inset-0 pointer-events-none bg-grid-fade z-0" aria-hidden="true"></div>
+
+  <!-- 1. STICKY MINIMAL TOP NAV -->
+  <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright rounded-sm px-gutter-xs py-1">
+        <span class="w-2.5 h-2.5 rounded-sm bg-gradient-to-tr from-accent-cyan to-accent-teal" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-on-surface tracking-tight">Tofik Abdulkerim</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="#work" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Work</a>
+        <a href="#about" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="#skills" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Skills</a>
+        <a href="#contact" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <!-- Available for work status pill -->
+      <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline">
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="animate-status-pulse absolute inline-flex h-full w-full rounded-full bg-status-available opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-status-available"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Available for work</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 min-h-screen">
+
+    <!-- 2. HERO SECTION (with 3D glass-chrome form, headline, subhead, CTAs, highlight chips) -->
+    <section class="relative max-w-[1200px] mx-auto px-gutter-xl pt-section-lg pb-section-lg">
+      <!-- Distant horizon glow -->
+      <div class="pointer-events-none absolute -top-24 right-12 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl bg-gradient-to-tr from-accent-cyan via-accent-cyan-bright to-accent-teal" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left column: Typography & Actions -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1 rounded-full bg-surface-card border border-outline">
+            <span class="font-label text-label-md text-subtle">ASTU · Computer Science &amp; Engineering</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl text-on-surface text-balance">I build software that scales.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-subtle max-w-prose text-pretty">Software engineer and competitive programmer crafting resilient full-stack systems, ML pipelines, and high-precision developer tools.</p>
+
+          <!-- Primary & Secondary CTA Row -->
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright">
+              <span data-design-text-token="label-lg">View work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-card text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline-hover hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright">
+              <span data-design-text-token="label-lg">Get in touch</span>
+              <kbd class="px-gutter-xs py-0.5 rounded-sm bg-surface-elevated border border-outline font-label text-label-sm text-subtle">C</kbd>
+            </a>
+          </div>
+
+          <!-- Highlight chips row -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+            <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-surface-card border border-outline font-label text-label-md text-subtle">ALX National Award ’25</span>
+            <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-surface-card border border-outline font-label text-label-md text-subtle">VP, CSEC ASTU</span>
+            <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-surface-card border border-outline font-label text-label-md text-subtle">A2SV Intern</span>
+          </div>
+        </div>
+
+        <!-- Right column: Live Real-Time 3D Glass-and-Chrome Geometric Sculpture -->
+        <div class="lg:col-span-5 relative flex flex-col items-center justify-center">
+          <div id="hero-3d-stage" class="relative w-full max-w-[440px] aspect-square rounded-lg border border-outline bg-surface-card overflow-hidden">
+            <canvas id="hero-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+            <!-- Faint floor reflection overlay -->
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface via-surface/50 to-transparent" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="font-label text-label-sm text-subtle">LIVE 3D · DRAG OR MOVE CURSOR</span>
+              <span class="font-label text-label-sm text-accent-cyan">60 FPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wireframe horizon transition -->
+    <div class="relative h-24 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="horizon-grid w-full h-48"></div>
+    </div>
+
+    <!-- 3. ABOUT + HIGHLIGHTS / STATS STRIP (thin-bordered bento layout) -->
+    <section id="about" class="reveal-section max-w-[1200px] mx-auto px-gutter-xl py-section-sm">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-lg">
+          <div>
+            <span class="font-label text-label-md text-subtle block mb-gutter-xs">01 · ABOUT &amp; HIGHLIGHTS</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance">Engineering with algorithmic rigor.</h2>
+          </div>
+          <p class="font-body text-body-md text-subtle max-w-prose text-pretty">
+            I’m a Computer Science and Engineering undergraduate at ASTU (expected 2027) and an A2SV intern. My work bridges competitive programming, scalable backend architecture, and applied machine learning.
+          </p>
+        </div>
+
+        <!-- 4-Column Highlights Bento Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline transition-colors duration-state-change hover:border-outline-hover">
+            <div>
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">AWARD · NOV 2025</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-xs">National Competitive Programming Award</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-label text-label-md text-subtle pt-gutter-md">ALX Ethiopia</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline transition-colors duration-state-change hover:border-outline-hover">
+            <div>
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">LEADERSHIP</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-xs">Vice President</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-label text-label-md text-subtle pt-gutter-md">CSEC ASTU</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline transition-colors duration-state-change hover:border-outline-hover">
+            <div>
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">ENGINEERING</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-xs">Software Engineering Intern</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-label text-label-md text-subtle pt-gutter-md">A2SV (Africa to Silicon Valley)</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="spotlight-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline transition-colors duration-state-change hover:border-outline-hover">
+            <div>
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">EDUCATION · 2027</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card mb-gutter-xs">B.Sc. Computer Science &amp; Engineering</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-label text-label-md text-subtle pt-gutter-md">ASTU</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORK: LARGE PROJECT CARDS IN A CLEAN BENTO GRID (with 3D tilt & layered preview) -->
+    <section id="work" class="reveal-section max-w-[1200px] mx-auto px-gutter-xl py-section-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md text-subtle block mb-gutter-xs">02 · SELECTED WORK</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Systems &amp; shipped products.</h2>
+          </div>
+          <span class="font-label text-label-md text-subtle hidden md:inline">Hover cards for 3D depth separation</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Project 1: Library Management System (MERN) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card project-tilt-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline hover:border-outline-hover">
+            <div>
+              <!-- Layered 3D preview container -->
+              <div class="relative mb-gutter-lg rounded bg-surface border border-outline overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-8 -bottom-6 h-16 rounded-full bg-gradient-to-r from-accent-cyan to-accent-teal opacity-20 blur-xl" aria-hidden="true"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAj5plAqd2qGBYIFs-Niv-kHhsTbZn6N1bl_66jX-nMPyAMKLw2ujAdQPVY-R6bvXDtHLuQ1-4X8pHc64GHaCW0LBggS6FPqPR3TxAY9BFoMs-cWBn-6jdOVo8ipYlZ4AHK5MFbaopFenDcAQkPDhR8eeTro_ElrCFMtH-aUfIYHZTZHBlWIrUbmTJdTecucOOfqn4DahCx8uFOIbuJ93pg7bMWcn6FEa265BIvtVx4K0ibLh7g360aps" alt="Library Management System dark-mode web application preview" class="project-preview-layer w-full h-56 object-cover" data-stitch-original-src="03bcf00635b5fcd5===../../images/proj_library_mern.jpg">
+              </div>
+
+              <header class="mb-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Library Management System</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-subtle mt-gutter-xs">
+                  Full-stack catalog, automated circulation workflows, and role-based access control.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs mt-gutter-md mb-gutter-lg">
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">MongoDB</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Express</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">React</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Node.js</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-subtle">MERN · FULL STACK</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">GitHub ↗</a>
+                <a href="#work" class="font-label text-label-md text-on-surface hover:text-accent-cyan transition-colors duration-state-change">Live demo ↗</a>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Project 2: Insurance Risk Analytics (ML) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card project-tilt-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline hover:border-outline-hover">
+            <div>
+              <div class="relative mb-gutter-lg rounded bg-surface border border-outline overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-8 -bottom-6 h-16 rounded-full bg-gradient-to-r from-accent-cyan to-accent-teal opacity-20 blur-xl" aria-hidden="true"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5lwDtvqYLhYIJMOovNuoVB0ZmzJnYGmXbotuHffBYwFrRPbj5PvrPShI3LIzkPQz0LXx0-gqH2s5uXToYI1xZOEVkdy9gauRV-0igj8QlJh50daqUhrlU-ftfz1P54a2ZXKqPDdIZ-4FAbeyxtKwWbj3AFDnGUiOOm-Gc8ya_T0Vg2tgnfhgqe2_cU7VzBeCieI54BdbCZFwWqiOWupIi1N6YpNIe_205HkKHVqWttGmCUYZ9KUUvwQ" alt="Insurance Risk Analytics machine learning dashboard preview" class="project-preview-layer w-full h-56 object-cover" data-stitch-original-src="d9d80024c54a7ecc===../../images/proj_insurance_ml.jpg">
+              </div>
+
+              <header class="mb-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Insurance Risk Analytics</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-subtle mt-gutter-xs">
+                  Predictive claim-severity modeling, actuarial feature engineering, and risk segmentation.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs mt-gutter-md mb-gutter-lg">
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Python</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">scikit-learn</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">XGBoost</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Pandas</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-subtle">ML · ANALYTICS</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">GitHub ↗</a>
+                <a href="#work" class="font-label text-label-md text-on-surface hover:text-accent-cyan transition-colors duration-state-change">Live demo ↗</a>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Project 3: Blog Application -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card project-tilt-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline hover:border-outline-hover">
+            <div>
+              <div class="relative mb-gutter-lg rounded bg-surface border border-outline overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-8 -bottom-6 h-16 rounded-full bg-gradient-to-r from-accent-cyan to-accent-teal opacity-20 blur-xl" aria-hidden="true"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjJ-Y9_A6-anykakiLgg5yHLEASV9JGEgZBYukjXkXwDnbHRAEja0MP1Mldpl7Ga6w_sDHo3ZdBW4PQmfeu-QVXN2pLmbiFe4GpBRDrkm-nPqWcLLbA0GeO738Ys6yWxxwn3tU3xximvtgIUU-sMEPwGOdhaUYUQ42Z4DWlddwt2MHjQXh1CeSrTzzM49jaQtpOKT5PUaMYF59ZaiPVyaAvn4yPHvubLLCel404E4JWtJM47RHmw" alt="Minimalist developer Blog Application markdown editor preview" class="project-preview-layer w-full h-56 object-cover" data-stitch-original-src="d6a2894e7e83c15f===../../images/proj_blog_app.jpg">
+              </div>
+
+              <header class="mb-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Blog Application</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-subtle mt-gutter-xs">
+                  Minimalist technical publishing platform with split-pane Markdown and syntax highlighting.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs mt-gutter-md mb-gutter-lg">
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Next.js</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">TypeScript</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">PostgreSQL</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Tailwind</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-subtle">WEB · PUBLISHING</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">GitHub ↗</a>
+                <a href="#work" class="font-label text-label-md text-on-surface hover:text-accent-cyan transition-colors duration-state-change">Live demo ↗</a>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Project 4: Project Tracker -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="spotlight-card project-tilt-card h-full flex flex-col justify-between p-gutter-lg rounded-md bg-surface-card border border-outline hover:border-outline-hover">
+            <div>
+              <div class="relative mb-gutter-lg rounded bg-surface border border-outline overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-8 -bottom-6 h-16 rounded-full bg-gradient-to-r from-accent-cyan to-accent-teal opacity-20 blur-xl" aria-hidden="true"></div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfdqJWIf1SllR9ygV6WD8RYkai1yBsc7nGPXwGIFLrO4vVun2df1j09LyVYFK4x1_c3CpbM6I7WjIaM1kQqnU0kCCoNdOBK9uedDzJceaDyH-TDGJmg2CfWrmTR_SASHTnnJ1oD9NIdZcXmmg1sEmaGb8GK9fUCQSiRCLTVxtI-o6buzbTsFMTrYSyj3KsYLcDpD24-OdJRz6ZQAsuxseeVcMcOrX7TUgOyY_7ICBjwYlm2AMmGEXkpBYxS_dP" alt="Project Tracker sprint board and issue triage preview" class="project-preview-layer w-full h-56 object-cover" data-stitch-original-src="7afd55708c5e58c7===../../images/proj_project_tracker.jpg">
+              </div>
+
+              <header class="mb-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-card">Project Tracker</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-subtle mt-gutter-xs">
+                  Keyboard-first issue triage, sprint velocity tracking, and real-time team status updates.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs mt-gutter-md mb-gutter-lg">
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">React</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Node.js</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">WebSockets</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Redis</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-subtle">PRODUCTIVITY · SYNC</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://github.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">GitHub ↗</a>
+                <a href="#work" class="font-label text-label-md text-on-surface hover:text-accent-cyan transition-colors duration-state-change">Live demo ↗</a>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SKILLS: 3D CONSTELLATION + GROUPED TAGS -->
+    <section id="skills" class="reveal-section max-w-[1200px] mx-auto px-gutter-xl py-section-lg">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md text-subtle block mb-gutter-xs">03 · TECHNICAL CONSTELLATION</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Connected stack &amp; tools.</h2>
+          </div>
+          <p id="skill-connection-readout" class="font-label text-label-md text-subtle">
+            Hover a node or tag to inspect project connections
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Interactive 3D Constellation Canvas -->
+          <div class="lg:col-span-7 relative rounded-md bg-surface-card border border-outline overflow-hidden min-h-[380px] flex flex-col justify-between p-gutter-md">
+            <div class="flex items-center justify-between z-10 pointer-events-none">
+              <span class="font-label text-label-sm text-subtle">3D SKILL GRAPH</span>
+              <span id="active-skill-projects" class="font-label text-label-sm text-accent-cyan">All systems active</span>
+            </div>
+            <canvas id="skills-constellation" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+            <div class="flex items-center justify-between z-10 pointer-events-none">
+              <span class="font-label text-label-sm text-subtle">DRAG TO ORBIT · HOVER TO TRACE</span>
+            </div>
+          </div>
+
+          <!-- Grouped Skill Tags -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="p-gutter-lg rounded-md bg-surface-card border border-outline flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-label text-label-md text-subtle mb-gutter-sm">LANGUAGES</h3>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" data-skill="Python" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Python</button>
+                  <button type="button" data-skill="TypeScript" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">TypeScript</button>
+                  <button type="button" data-skill="C++" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">C++</button>
+                  <button type="button" data-skill="JavaScript" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">JavaScript</button>
+                  <button type="button" data-skill="SQL" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">SQL</button>
+                </div>
+              </div>
+
+              <div class="border-t border-outline pt-gutter-md">
+                <h3 class="font-label text-label-md text-subtle mb-gutter-sm">FRONTEND</h3>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" data-skill="React" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">React</button>
+                  <button type="button" data-skill="Next.js" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Next.js</button>
+                  <button type="button" data-skill="Tailwind" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Tailwind CSS</button>
+                </div>
+              </div>
+
+              <div class="border-t border-outline pt-gutter-md">
+                <h3 class="font-label text-label-md text-subtle mb-gutter-sm">BACKEND</h3>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" data-skill="Node.js" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Node.js</button>
+                  <button type="button" data-skill="Express" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Express</button>
+                  <button type="button" data-skill="MongoDB" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">MongoDB</button>
+                  <button type="button" data-skill="PostgreSQL" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">PostgreSQL</button>
+                </div>
+              </div>
+
+              <div class="border-t border-outline pt-gutter-md">
+                <h3 class="font-label text-label-md text-subtle mb-gutter-sm">ML / DATA &amp; TOOLS</h3>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" data-skill="scikit-learn" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">scikit-learn</button>
+                  <button type="button" data-skill="Pandas" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Pandas</button>
+                  <button type="button" data-skill="Docker" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Docker</button>
+                  <button type="button" data-skill="Git" class="skill-pill px-gutter-md py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-subtle hover:text-on-surface hover:border-outline-hover transition-colors duration-state-change">Git</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCE TIMELINE (thin vertical line with glowing nodes, minimal text) -->
+    <section id="experience" class="reveal-section max-w-[1200px] mx-auto px-gutter-xl py-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-4">
+          <span class="font-label text-label-md text-subtle block mb-gutter-xs">04 · TIMELINE</span>
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance">Experience &amp; milestones.</h2>
+          <p class="font-body text-body-md text-subtle mt-gutter-sm text-pretty">
+            Consistent progression across competitive algorithms, student engineering leadership, and production software.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 relative pl-gutter-xl border-l border-outline flex flex-col gap-gutter-xl">
+          <!-- Timeline Item 1 -->
+          <div class="relative">
+            <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-accent-cyan to-accent-teal ring-4 ring-surface" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-surface">National Competitive Programming Award — ALX</h3>
+              <span class="font-label text-label-md text-subtle tabular-nums">Nov 2025</span>
+            </div>
+            <p class="font-body text-body-md text-subtle mt-gutter-xs">Top national placement solving graph, dynamic programming, and data-structure challenges under contest constraints.</p>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="relative">
+            <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-accent-cyan to-accent-teal ring-4 ring-surface" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-surface">Software Engineering Intern — A2SV</h3>
+              <span class="font-label text-label-md text-subtle tabular-nums">2025 — Present</span>
+            </div>
+            <p class="font-body text-body-md text-subtle mt-gutter-xs">Engineering scalable full-stack features, API design, and rigorous algorithmic problem solving with Africa to Silicon Valley.</p>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="relative">
+            <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-elevated border border-outline-hover ring-4 ring-surface" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-surface">Vice President — CSEC ASTU</h3>
+              <span class="font-label text-label-md text-subtle tabular-nums">2024 — Present</span>
+            </div>
+            <p class="font-body text-body-md text-subtle mt-gutter-xs">Leading technical workshops, competitive programming bootcamps, and peer engineering mentorship at ASTU.</p>
+          </div>
+
+          <!-- Timeline Item 4 -->
+          <div class="relative">
+            <span class="absolute -left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-elevated border border-outline-hover ring-4 ring-surface" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-on-surface">B.Sc. Computer Science &amp; Engineering — ASTU</h3>
+              <span class="font-label text-label-md text-subtle tabular-nums">Expected 2027</span>
+            </div>
+            <p class="font-body text-body-md text-subtle mt-gutter-xs">Core coursework in algorithms, operating systems, distributed computing, and statistical machine learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT + FOOTER (3D glowing orb behind minimal contact form & copy email) -->
+    <section id="contact" class="reveal-section max-w-[1200px] mx-auto px-gutter-xl pt-section-lg pb-section-sm">
+      <div class="relative rounded-lg border border-outline bg-surface-card overflow-hidden p-gutter-xl md:p-section-sm">
+        <!-- 3D Glowing Orb Background Visual -->
+        <div class="pointer-events-none absolute inset-0 opacity-45" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA64PWbq0ZlFsD6dmCYS0cHCV_HBNju5v5OD2J_rnzhEQ6L7Js4qZqmreY14bQFQfIaI7-A3FCgDs3tXqe6zB5gomn3Yh7VIn5SLyE7QaFBEbYvHMyvgSg5I4ZSgu9mDenAgQWV0v0AyoRtXtzKlICJTPgmtPBtWN2Bv1I28TDYyTgRyKRUI07SGAbDMMAuuIx98sUtUqt9Bi--AdVDnmEDSxN5RHBusUG_RyCxNQVCbtYgOkYcL20c" alt class="w-full h-full object-cover animate-float-slow" data-stitch-original-src="798e5a1e92f4e7d3===../../images/contact_3d_orb.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-card via-surface-card/75 to-surface-card/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+          <span class="font-label text-label-md text-subtle">05 · GET IN TOUCH</span>
+          <h2 class="font-display text-display-lg text-on-surface text-balance">Let’s build something enduring.</h2>
+          <p class="font-body text-body-md text-subtle text-pretty">
+            Open to software engineering internships, backend/ML collaborations, and ambitious product teams.
+          </p>
+
+          <!-- Email Copy Button + Accent Gradient Border CTA -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <button id="copy-email-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span id="copy-email-label" data-design-text-token="label-lg">tofik.abdulkerim@astu.edu.et</span>
+              <kbd class="px-gutter-xs py-0.5 rounded-sm bg-surface-card text-on-surface font-label text-label-sm">C</kbd>
+            </button>
+
+            <a href="mailto:tofik.abdulkerim@astu.edu.et" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface border border-outline text-on-surface font-label text-label-lg hover:border-outline-hover transition-colors duration-state-change">
+              <span>Open mail client ↗</span>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-md">
+            <a href="https://github.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">GitHub ↗</a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">LinkedIn ↗</a>
+            <a href="https://t.me" target="_blank" rel="noreferrer" class="font-label text-label-md text-subtle hover:text-on-surface transition-colors duration-state-change">Telegram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Mono-Text Footer + Motion Annotations -->
+    <footer class="max-w-[1200px] mx-auto px-gutter-xl py-gutter-xl border-t border-outline flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+      <span class="font-label text-label-sm text-subtle">© 2026 TOFIK ABDULKERIM · BUILT WITH OBSIDIAN GRID</span>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span class="font-label text-label-sm text-subtle">MOTION: 150ms STATE · CURSOR SPOTLIGHT · 3D TILT</span>
+        <span class="font-label text-label-sm text-subtle">KEYS: [W] WORK · [C] COPY EMAIL</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // 1. Cursor spotlight on all .spotlight-card elements
+      document.querySelectorAll('.spotlight-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // 2. 3D Tilt on project cards
+      document.querySelectorAll('.project-tilt-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = 'perspective(1000px) rotateX(' + (-y * 4).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg)';
+        });
+        card.addEventListener('mouseleave', function () {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      // 3. Live Real-Time 3D Faceted Glass-and-Chrome Icosahedron + Gyroscopic Rings
+      var heroCanvas = document.getElementById('hero-3d-canvas');
+      if (heroCanvas && heroCanvas.getContext) {
+        var hCtx = heroCanvas.getContext('2d');
+        var phi = (1 + Math.sqrt(5)) / 2;
+        var rawVerts = [
+          [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+          [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+          [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+        ].map(function (v) {
+          var len = Math.hypot(v[0], v[1], v[2]);
+          return [v[0] / len, v[1] / len, v[2] / len];
+        });
+        var faces = [
+          [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+          [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+          [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+          [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
+        ];
+
+        var ax = 0.4, ay = 0.2, az = 0.1;
+        var targetTiltX = 0, targetTiltY = 0;
+        var dragging3d = false, last3dX = 0, last3dY = 0;
+
+        function resizeHero() {
+          var rect = heroCanvas.parentElement.getBoundingClientRect();
+          var dpr = window.devicePixelRatio || 1;
+          heroCanvas.width = rect.width * dpr;
+          heroCanvas.height = rect.height * dpr;
+          hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeHero();
+        window.addEventListener('resize', resizeHero);
+
+        heroCanvas.addEventListener('mousedown', function (e) {
+          dragging3d = true; last3dX = e.clientX; last3dY = e.clientY;
+        });
+        window.addEventListener('mouseup', function () { dragging3d = false; });
+        heroCanvas.addEventListener('mousemove', function (e) {
+          var r = heroCanvas.getBoundingClientRect();
+          if (dragging3d) {
+            ay += (e.clientX - last3dX) * 0.01;
+            ax += (e.clientY - last3dY) * 0.01;
+            last3dX = e.clientX; last3dY = e.clientY;
+          } else {
+            targetTiltY = ((e.clientX - r.left) / r.width - 0.5) * 0.5;
+            targetTiltX = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
+          }
+        });
+        heroCanvas.addEventListener('mouseleave', function () {
+          targetTiltX = 0; targetTiltY = 0;
+        });
+
+        function rotPoint(p, rx, ry, rz) {
+          var x = p[0], y = p[1], z = p[2];
+          var cy = Math.cos(ry), sy = Math.sin(ry);
+          var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+          var cx = Math.cos(rx), sx = Math.sin(rx);
+          var y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+          var cz = Math.cos(rz), sz = Math.sin(rz);
+          return [x1 * cz - y2 * sz, x1 * sz + y2 * cz, z2];
+        }
+
+        function drawHero3D() {
+          var w = heroCanvas.clientWidth;
+          var h = heroCanvas.clientHeight;
+          hCtx.clearRect(0, 0, w, h);
+
+          if (!dragging3d) {
+            ay += 0.0065;
+            ax += 0.0032;
+            az += 0.0018;
+          }
+
+          var curX = ax + targetTiltX;
+          var curY = ay + targetTiltY;
+          var radius = Math.min(w, h) * 0.25;
+
+          // Subtle cyan radial core glow
+          var grad = hCtx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, radius * 1.9);
+          grad.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
+          grad.addColorStop(0.5, 'rgba(6, 182, 212, 0.05)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          hCtx.fillStyle = grad;
+          hCtx.fillRect(0, 0, w, h);
+
+          // Draw 2 interlocking 3D gyroscopic rings
+          [0, 1].forEach(function (ringIdx) {
+            var segs = 48;
+            hCtx.beginPath();
+            for (var s = 0; s <= segs; s++) {
+              var t = (s / segs) * Math.PI * 2;
+              var rp = ringIdx === 0
+                ? [Math.cos(t) * 1.38, Math.sin(t) * 1.38, 0]
+                : [Math.cos(t) * 1.52, 0, Math.sin(t) * 1.52];
+              var rr = rotPoint(rp, curX * (ringIdx === 0 ? 0.8 : -0.6), curY * (ringIdx === 0 ? -0.7 : 0.9), az);
+              var sc = 3.2 / (4.2 - rr[2]);
+              var px = w / 2 + rr[0] * radius * sc;
+              var py = h / 2 + rr[1] * radius * sc;
+              if (s === 0) hCtx.moveTo(px, py); else hCtx.lineTo(px, py);
+            }
+            hCtx.strokeStyle = ringIdx === 0 ? 'rgba(34, 211, 238, 0.38)' : 'rgba(255, 255, 255, 0.16)';
+            hCtx.lineWidth = ringIdx === 0 ? 1.4 : 1;
+            hCtx.stroke();
+          });
+
+          // Transform icosahedron vertices
+          var tv = rawVerts.map(function (v) { return rotPoint(v, curX, curY, az); });
+          var sortedFaces = faces.map(function (f) {
+            var a = tv[f[0]], b = tv[f[1]], c = tv[f[2]];
+            var zAvg = (a[2] + b[2] + c[2]) / 3;
+            var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+            var vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+            var nx = uy * vz - uz * vy;
+            var ny = uz * vx - ux * vz;
+            var nz = ux * vy - uy * vx;
+            var nLen = Math.hypot(nx, ny, nz) || 1;
+            return { a: a, b: b, c: c, z: zAvg, nx: nx / nLen, ny: ny / nLen, nz: nz / nLen };
+          }).sort(function (f1, f2) { return f1.z - f2.z; });
+
+          sortedFaces.forEach(function (face) {
+            if (face.nz < -0.15) return; // back-face cull
+            var pts = [face.a, face.b, face.c].map(function (p) {
+              var sc = 3.2 / (4.2 - p[2]);
+              return [w / 2 + p[0] * radius * sc, h / 2 + p[1] * radius * sc];
+            });
+            var light = Math.max(0, face.nx * -0.4 + face.ny * -0.5 + face.nz * 0.77);
+            var cyanRim = Math.pow(Math.max(0, 1 - Math.abs(face.nz)), 2);
+
+            hCtx.beginPath();
+            hCtx.moveTo(pts[0][0], pts[0][1]);
+            hCtx.lineTo(pts[1][0], pts[1][1]);
+            hCtx.lineTo(pts[2][0], pts[2][1]);
+            hCtx.closePath();
+
+            var shade = Math.round(12 + light * 42);
+            hCtx.fillStyle = 'rgba(' + shade + ',' + Math.round(shade + cyanRim * 38) + ',' + Math.round(shade + cyanRim * 48) + ', 0.86)';
+            hCtx.fill();
+
+            hCtx.strokeStyle = cyanRim > 0.35 ? 'rgba(34, 211, 238, 0.72)' : 'rgba(255, 255, 255, 0.22)';
+            hCtx.lineWidth = 1;
+            hCtx.stroke();
+          });
+
+          requestAnimationFrame(drawHero3D);
+        }
+        drawHero3D();
+      }
+
+      // 4. Copy email button + 'C' / 'W' keyboard shortcuts
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      function copyEmail() {
+        var email = 'tofik.abdulkerim@astu.edu.et';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(function () {});
+        }
+        if (copyLabel) {
+          copyLabel.textContent = 'Copied to clipboard';
+          setTimeout(function () {
+            copyLabel.textContent = email;
+          }, 1800);
+        }
+      }
+      if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'c' || e.key === 'C') copyEmail();
+        if (e.key === 'w' || e.key === 'W') {
+          var workEl = document.getElementById('work');
+          if (workEl) workEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      // 5. Interactive 3D Skills Constellation (Canvas 2D 3D projection)
+      var canvas = document.getElementById('skills-constellation');
+      var readout = document.getElementById('active-skill-projects');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var nodes = [
+          { name: 'Python', projects: 'Insurance Risk Analytics (ML)', x: -0.7, y: -0.4, z: 0.3 },
+          { name: 'TypeScript', projects: 'Blog Application, Project Tracker', x: 0.6, y: -0.5, z: 0.4 },
+          { name: 'C++', projects: 'Competitive Programming (ALX Award)', x: -0.8, y: 0.4, z: -0.3 },
+          { name: 'React', projects: 'Library System, Project Tracker', x: 0.2, y: 0.0, z: 0.7 },
+          { name: 'Next.js', projects: 'Blog Application', x: 0.8, y: 0.2, z: -0.2 },
+          { name: 'Node.js', projects: 'Library System, Project Tracker', x: -0.1, y: 0.6, z: 0.2 },
+          { name: 'MongoDB', projects: 'Library Management System', x: -0.4, y: 0.7, z: -0.4 },
+          { name: 'PostgreSQL', projects: 'Blog Application', x: 0.5, y: 0.6, z: -0.5 },
+          { name: 'scikit-learn', projects: 'Insurance Risk Analytics (ML)', x: -0.3, y: -0.7, z: -0.2 },
+          { name: 'Docker', projects: 'Production Deployments', x: 0.1, y: -0.6, z: -0.6 }
+        ];
+        var edges = [
+          [0, 8], [0, 2], [1, 3], [1, 4], [3, 5], [5, 6], [4, 7], [1, 7], [8, 9], [5, 9], [3, 4]
+        ];
+        var angleY = 0.2;
+        var hoveredIdx = -1;
+        var mouseX = -999;
+        var mouseY = -999;
+
+        function resizeCanvas() {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width * (window.devicePixelRatio || 1);
+          canvas.height = rect.height * (window.devicePixelRatio || 1);
+          ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        canvas.addEventListener('mousemove', function (e) {
+          var rect = canvas.getBoundingClientRect();
+          mouseX = e.clientX - rect.left;
+          mouseY = e.clientY - rect.top;
+        });
+        canvas.addEventListener('mouseleave', function () {
+          mouseX = -999;
+          mouseY = -999;
+          hoveredIdx = -1;
+          if (readout) readout.textContent = 'All systems active';
+        });
+
+        // Sync with skill pills
+        document.querySelectorAll('.skill-pill').forEach(function (pill) {
+          pill.addEventListener('mouseenter', function () {
+            var skillName = pill.getAttribute('data-skill');
+            var idx = nodes.findIndex(function (n) { return n.name === skillName; });
+            if (idx >= 0) {
+              hoveredIdx = idx;
+              if (readout) readout.textContent = nodes[idx].name + ' → ' + nodes[idx].projects;
+            }
+          });
+          pill.addEventListener('mouseleave', function () {
+            hoveredIdx = -1;
+            if (readout) readout.textContent = 'All systems active';
+          });
+        });
+
+        function renderConstellation() {
+          var w = canvas.clientWidth;
+          var h = canvas.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          angleY += 0.003;
+
+          var projected = nodes.map(function (n, idx) {
+            var cosY = Math.cos(angleY);
+            var sinY = Math.sin(angleY);
+            var rx = n.x * cosY - n.z * sinY;
+            var rz = n.x * sinY + n.z * cosY;
+            var scale = 2.4 / (3.2 - rz);
+            var px = w / 2 + rx * (w * 0.28) * scale;
+            var py = h / 2 + n.y * (h * 0.28) * scale;
+            return { px: px, py: py, scale: scale, idx: idx, name: n.name };
+          });
+
+          // Hit test mouse
+          if (mouseX > 0) {
+            var found = -1;
+            projected.forEach(function (p) {
+              var dist = Math.hypot(p.px - mouseX, p.py - mouseY);
+              if (dist < 24) found = p.idx;
+            });
+            if (found !== -1) {
+              hoveredIdx = found;
+              if (readout) readout.textContent = nodes[found].name + ' → ' + nodes[found].projects;
+            }
+          }
+
+          // Draw edges
+          edges.forEach(function (edge) {
+            var a = projected[edge[0]];
+            var b = projected[edge[1]];
+            var active = hoveredIdx === edge[0] || hoveredIdx === edge[1];
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.strokeStyle = active ? 'rgba(34, 211, 238, 0.85)' : 'rgba(255, 255, 255, 0.12)';
+            ctx.lineWidth = active ? 1.5 : 1;
+            ctx.stroke();
+          });
+
+          // Draw nodes
+          projected.forEach(function (p) {
+            var isHot = hoveredIdx === p.idx;
+            var r = (isHot ? 7 : 4.5) * p.scale;
+            ctx.beginPath();
+            ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
+            ctx.fillStyle = isHot ? '#22D3EE' : '#EDEDED';
+            ctx.fill();
+
+            ctx.font = (isHot ? '600 12px' : '500 11px') + ' "Source Code Pro", monospace';
+            ctx.fillStyle = isHot ? '#FFFFFF' : '#A1A1AA';
+            ctx.fillText(p.name, p.px + r + 6, p.py + 4);
+          });
+
+          requestAnimationFrame(renderConstellation);
+        }
+        renderConstellation();
+      }
+    })();
+  </script>
+
+
+</body></html>

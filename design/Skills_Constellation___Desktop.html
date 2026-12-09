@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Skills Constellation — Tofik Abdulkerim</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c6ef4f774a35315===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#000000',
+        'on-surface': '#EDEDED',
+        'surface-card': '#0A0A0A',
+        'on-surface-card': '#EDEDED',
+        'surface-elevated': '#121212',
+        'on-surface-elevated': '#FFFFFF',
+        'primary': '#FFFFFF',
+        'on-primary': '#000000',
+        'secondary': '#141414',
+        'on-secondary': '#EDEDED',
+        'accent-cyan': '#06B6D4',
+        'on-accent-cyan': '#000000',
+        'accent-cyan-bright': '#22D3EE',
+        'on-accent-cyan-bright': '#000000',
+        'accent-teal': '#14B8A6',
+        'on-accent-teal': '#000000',
+        'muted': '#888888',
+        'subtle': '#A1A1AA',
+        'outline': '#222222',
+        'outline-hover': '#404040',
+        'status-available': '#10B981',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-2.4px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '350ms',
+        'tilt-react': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tilt-react': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'tilt-react': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-grid-fade {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 35%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent-cyan-bright selection:text-on-accent-cyan-bright">
+
+  <div class="fixed inset-0 pointer-events-none bg-grid-fade z-0" aria-hidden="true"></div>
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-md border-b border-outline">
+    <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="../portfolio-desktop/PortfolioDesktop.html" class="flex items-center gap-gutter-sm rounded-sm px-gutter-xs py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright">
+        <span class="w-2.5 h-2.5 rounded-sm bg-gradient-to-tr from-accent-cyan to-accent-teal" aria-hidden="true"></span>
+        <span class="font-title text-title-md text-on-surface tracking-tight">Tofik Abdulkerim</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../portfolio-desktop/PortfolioDesktop.html#work" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Work</a>
+        <a href="../portfolio-desktop/PortfolioDesktop.html#about" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">About</a>
+        <a href="../skills-constellation-desktop/SkillsConstellationDesktop.html" class="font-body text-body-sm text-on-surface transition-colors duration-state-change">Skills</a>
+        <a href="../portfolio-desktop/PortfolioDesktop.html#contact" class="font-body text-body-sm text-subtle hover:text-on-surface transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline">
+        <span class="w-2 h-2 rounded-full bg-status-available" aria-hidden="true"></span>
+        <span class="font-label text-label-md text-on-surface">Available for work</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 min-h-screen max-w-[1200px] mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <!-- Header & Category Filter Strip -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline">
+      <div>
+        <a href="../portfolio-desktop/PortfolioDesktop.html#skills" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-subtle hover:text-on-surface mb-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Portfolio</span>
+        </a>
+        <h1 class="font-display text-display-lg text-on-surface">Interactive Skills Constellation</h1>
+        <p class="font-body text-body-md text-subtle mt-1">
+          Explore how languages, frameworks, and ML tools connect across shipped systems.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter skill domain">
+        <button type="button" data-filter="all" class="filter-chip px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+        <button type="button" data-filter="Languages" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md">Languages</button>
+        <button type="button" data-filter="Frontend" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md">Frontend</button>
+        <button type="button" data-filter="Backend" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md">Backend</button>
+        <button type="button" data-filter="ML" class="filter-chip px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md">ML / Data</button>
+      </div>
+    </div>
+
+    <!-- Main 3D Constellation + Inspector Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- 3D Constellation Viewport -->
+      <div class="lg:col-span-8 relative rounded-lg border border-outline bg-surface-card overflow-hidden min-h-[540px] flex flex-col justify-between p-gutter-lg">
+        <div class="flex items-center justify-between z-10 pointer-events-none">
+          <span class="font-label text-label-md text-subtle">3D NEURAL GRAPH · DRAG TO ORBIT</span>
+          <span id="constellation-status" class="font-label text-label-md text-accent-cyan">14 Nodes · 19 Connections</span>
+        </div>
+
+        <canvas id="full-constellation" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+
+        <div class="flex items-center justify-between z-10">
+          <span class="font-label text-label-sm text-subtle pointer-events-none">CLICK OR HOVER A NODE TO INSPECT</span>
+          <button id="reset-orbit-btn" type="button" class="px-gutter-md py-1 rounded-full bg-surface border border-outline font-label text-label-sm text-subtle hover:text-on-surface">Reset orbit</button>
+        </div>
+      </div>
+
+      <!-- Node Inspector Panel -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="p-gutter-lg rounded-lg border border-outline bg-surface-card flex flex-col gap-gutter-md h-full justify-between">
+          <div class="flex flex-col gap-gutter-md">
+            <div>
+              <span id="insp-group" class="font-label text-label-sm text-accent-cyan block mb-1">SELECTED NODE</span>
+              <h2 id="insp-name" class="font-headline text-headline-md text-on-surface">TypeScript</h2>
+              <p id="insp-desc" class="font-body text-body-md text-subtle mt-gutter-xs text-pretty">
+                Strict type-safe application logic across full-stack React, Next.js, and Node.js services.
+              </p>
+            </div>
+
+            <div class="border-t border-outline pt-gutter-md">
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">CONNECTED PROJECTS</span>
+              <div id="insp-projects" class="flex flex-col gap-gutter-xs">
+                <a href="../project-detail-desktop/ProjectDetailDesktop.html" class="p-gutter-sm rounded bg-surface-elevated border border-outline hover:border-outline-hover flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface">Blog Application</span>
+                  <span class="font-label text-label-sm text-accent-cyan">View ↗</span>
+                </a>
+                <a href="../project-detail-desktop/ProjectDetailDesktop.html" class="p-gutter-sm rounded bg-surface-elevated border border-outline hover:border-outline-hover flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface">Project Tracker</span>
+                  <span class="font-label text-label-sm text-accent-cyan">View ↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="border-t border-outline pt-gutter-md">
+              <span class="font-label text-label-sm text-subtle block mb-gutter-sm">NEIGHBOR NODES</span>
+              <div id="insp-neighbors" class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">React</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Next.js</span>
+                <span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">Node.js</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-outline pt-gutter-md flex items-center justify-between">
+            <span class="font-label text-label-sm text-subtle">PROFICIENCY</span>
+            <span id="insp-level" class="font-label text-label-md text-on-surface">Production</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="py-gutter-xl border-t border-outline flex flex-col md:flex-row items-center justify-between gap-gutter-md mt-auto">
+      <span class="font-label text-label-sm text-subtle">© 2026 TOFIK ABDULKERIM · OBSIDIAN GRID</span>
+      <span class="font-label text-label-sm text-subtle">INTERACTIVE 3D CONSTELLATION</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('full-constellation');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+
+      var nodes = [
+        { name: 'Python', group: 'Languages', desc: 'Algorithmic problem solving, data pipelines, and ML modeling.', projects: ['Insurance Risk Analytics'], level: 'Production', x: -0.75, y: -0.45, z: 0.35 },
+        { name: 'TypeScript', group: 'Languages', desc: 'Strict type-safe application logic across full-stack React, Next.js, and Node.js services.', projects: ['Blog Application', 'Project Tracker'], level: 'Production', x: 0.65, y: -0.5, z: 0.4 },
+        { name: 'C++', group: 'Languages', desc: 'High-speed competitive programming and graph/DP contest implementations.', projects: ['ALX National Award'], level: 'Competitive', x: -0.85, y: 0.35, z: -0.35 },
+        { name: 'React', group: 'Frontend', desc: 'Component-driven interfaces with optimistic state and responsive layouts.', projects: ['Library Management System', 'Project Tracker'], level: 'Production', x: 0.25, y: 0.05, z: 0.7 },
+        { name: 'Next.js', group: 'Frontend', desc: 'Server-first rendering, App Router, and edge-ready publishing workflows.', projects: ['Blog Application'], level: 'Production', x: 0.85, y: 0.2, z: -0.2 },
+        { name: 'Tailwind CSS', group: 'Frontend', desc: 'Token-driven design systems and utility-first responsive styling.', projects: ['Blog Application', 'Project Tracker'], level: 'Production', x: 0.55, y: -0.1, z: 0.65 },
+        { name: 'Node.js', group: 'Backend', desc: 'Event-driven REST APIs and WebSocket real-time sync services.', projects: ['Library Management System', 'Project Tracker'], level: 'Production', x: -0.1, y: 0.65, z: 0.2 },
+        { name: 'Express', group: 'Backend', desc: 'Modular middleware pipelines, JWT auth, and schema validation.', projects: ['Library Management System'], level: 'Production', x: -0.45, y: 0.5, z: 0.45 },
+        { name: 'MongoDB', group: 'Backend', desc: 'Compound indexing and atomic document transactions.', projects: ['Library Management System'], level: 'Production', x: -0.45, y: 0.75, z: -0.4 },
+        { name: 'PostgreSQL', group: 'Backend', desc: 'Relational schema design and indexed analytical queries.', projects: ['Blog Application'], level: 'Production', x: 0.5, y: 0.65, z: -0.5 },
+        { name: 'scikit-learn', group: 'ML', desc: 'Feature pipelines, cross-validation, and risk classification models.', projects: ['Insurance Risk Analytics'], level: 'Applied ML', x: -0.35, y: -0.75, z: -0.2 },
+        { name: 'XGBoost', group: 'ML', desc: 'Gradient-boosted decision trees for tabular claim severity.', projects: ['Insurance Risk Analytics'], level: 'Applied ML', x: -0.1, y: -0.65, z: 0.5 },
+        { name: 'Pandas', group: 'ML', desc: 'Vectorized data cleaning and actuarial feature engineering.', projects: ['Insurance Risk Analytics'], level: 'Applied ML', x: -0.65, y: -0.65, z: -0.45 },
+        { name: 'Docker', group: 'Backend', desc: 'Reproducible containerized local and production environments.', projects: ['Library Management System', 'Project Tracker'], level: 'Production', x: 0.15, y: -0.6, z: -0.65 }
+      ];
+
+      var edges = [
+        [0, 10], [0, 11], [0, 12], [0, 2], [1, 3], [1, 4], [1, 5], [1, 6],
+        [3, 5], [3, 6], [4, 9], [6, 7], [7, 8], [6, 8], [6, 13], [9, 13],
+        [10, 11], [10, 12], [3, 4]
+      ];
+
+      var angleY = 0.2;
+      var angleX = 0.12;
+      var dragging = false;
+      var lastX = 0;
+      var lastY = 0;
+      var selectedIdx = 1;
+      var hoveredIdx = -1;
+      var activeFilter = 'all';
+
+      function resize() {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * (window.devicePixelRatio || 1);
+        canvas.height = rect.height * (window.devicePixelRatio || 1);
+        ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function updateInspector(idx) {
+        var n = nodes[idx];
+        if (!n) return;
+        document.getElementById('insp-group').textContent = n.group.toUpperCase() + ' · NODE';
+        document.getElementById('insp-name').textContent = n.name;
+        document.getElementById('insp-desc').textContent = n.desc;
+        document.getElementById('insp-level').textContent = n.level;
+        document.getElementById('insp-projects').innerHTML = n.projects.map(function (p) {
+          return '<a href="../project-detail-desktop/ProjectDetailDesktop.html" class="p-gutter-sm rounded bg-surface-elevated border border-outline hover:border-outline-hover flex items-center justify-between"><span class="font-title text-title-md text-on-surface">' + p + '</span><span class="font-label text-label-sm text-accent-cyan">View ↗</span></a>';
+        }).join('');
+
+        var neighborIds = [];
+        edges.forEach(function (e) {
+          if (e[0] === idx) neighborIds.push(e[1]);
+          if (e[1] === idx) neighborIds.push(e[0]);
+        });
+        document.getElementById('insp-neighbors').innerHTML = neighborIds.map(function (ni) {
+          return '<span class="px-gutter-sm py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-subtle">' + nodes[ni].name + '</span>';
+        }).join('');
+      }
+
+      canvas.addEventListener('mousedown', function (e) { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('mouseup', function () { dragging = false; });
+      window.addEventListener('mousemove', function (e) {
+        if (dragging) {
+          angleY += (e.clientX - lastX) * 0.008;
+          angleX += (e.clientY - lastY) * 0.006;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+      });
+
+      var mx = -999, my = -999;
+      canvas.addEventListener('mousemove', function (e) {
+        var r = canvas.getBoundingClientRect();
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+      });
+      canvas.addEventListener('click', function () {
+        if (hoveredIdx >= 0) {
+          selectedIdx = hoveredIdx;
+          updateInspector(selectedIdx);
+        }
+      });
+
+      document.getElementById('reset-orbit-btn').addEventListener('click', function () {
+        angleY = 0.2;
+        angleX = 0.12;
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(function (b) {
+            b.className = 'filter-chip px-gutter-md py-1.5 rounded-full bg-surface-card border border-outline text-subtle hover:text-on-surface font-label text-label-md';
+          });
+          btn.className = 'filter-chip px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md';
+        });
+      });
+
+      function draw() {
+        var w = canvas.clientWidth;
+        var h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        if (!dragging) angleY += 0.0022;
+
+        var cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+        var cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+
+        var proj = nodes.map(function (n, i) {
+          var rx = n.x * cosY - n.z * sinY;
+          var rz = n.x * sinY + n.z * cosY;
+          var ry = n.y * cosX - rz * sinX;
+          var fz = n.y * sinX + rz * cosX;
+          var scale = 2.6 / (3.4 - fz);
+          return {
+            px: w / 2 + rx * (w * 0.3) * scale,
+            py: h / 2 + ry * (h * 0.3) * scale,
+            scale: scale,
+            idx: i,
+            visible: activeFilter === 'all' || n.group === activeFilter
+          };
+        });
+
+        hoveredIdx = -1;
+        if (mx > 0) {
+          proj.forEach(function (p) {
+            if (p.visible && Math.hypot(p.px - mx, p.py - my) < 22) hoveredIdx = p.idx;
+          });
+        }
+        var focusIdx = hoveredIdx >= 0 ? hoveredIdx : selectedIdx;
+
+        edges.forEach(function (e) {
+          var a = proj[e[0]], b = proj[e[1]];
+          if (!a.visible && !b.visible) return;
+          var hot = e[0] === focusIdx || e[1] === focusIdx;
+          ctx.beginPath();
+          ctx.moveTo(a.px, a.py);
+          ctx.lineTo(b.px, b.py);
+          ctx.strokeStyle = hot ? 'rgba(34, 211, 238, 0.85)' : 'rgba(255, 255, 255, 0.10)';
+          ctx.lineWidth = hot ? 1.6 : 1;
+          ctx.stroke();
+        });
+
+        proj.forEach(function (p) {
+          var isHot = p.idx === focusIdx;
+          var alpha = p.visible ? 1 : 0.2;
+          var r = (isHot ? 7.5 : 4.5) * p.scale;
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
+          ctx.fillStyle = isHot ? '#22D3EE' : '#EDEDED';
+          ctx.fill();
+
+          ctx.font = (isHot ? '600 13px' : '500 11px') + ' "Source Code Pro", monospace';
+          ctx.fillStyle = isHot ? '#FFFFFF' : '#A1A1AA';
+          ctx.fillText(nodes[p.idx].name, p.px + r + 7, p.py + 4);
+          ctx.globalAlpha = 1;
+        });
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+
+
+</body></html>
