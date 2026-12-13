@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Layers, Maximize2, X } from 'lucide-react';
 import { PROJECTS, ProjectSlug } from '@/lib/portfolio-data';
 import { PortfolioImage } from '@/components/PortfolioImage';
@@ -27,14 +27,25 @@ export function ProjectDetailClient() {
   const [exploded, setExploded] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!lightboxOpen) return;
+    lastFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      lastFocusRef.current?.focus?.();
+    };
   }, [lightboxOpen]);
 
   const project =
@@ -46,6 +57,7 @@ export function ProjectDetailClient() {
   }
 
   function handleStageMouseMove(e: React.MouseEvent<HTMLElement>) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -125,14 +137,26 @@ export function ProjectDetailClient() {
               <span>View source</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded bg-primary text-on-primary font-label text-[13px] font-medium whitespace-nowrap shrink-0 hover:bg-on-surface transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
-            >
-              <span>Live demo</span>
-              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded bg-primary text-on-primary font-label text-[13px] font-medium whitespace-nowrap shrink-0 hover:bg-on-surface transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
+              >
+                <span>Live demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded bg-primary text-on-primary font-label text-[13px] font-medium whitespace-nowrap shrink-0 hover:bg-on-surface transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
+              >
+                <span>Expand preview</span>
+                <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </section>
 
@@ -319,6 +343,7 @@ export function ProjectDetailClient() {
                 </span>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={() => setLightboxOpen(false)}
                 aria-label="Close preview"

@@ -23,11 +23,11 @@
   --color-outline-hover: #404040;
   --color-status-available: #10B981;
 
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-title: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-label: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-headline: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-title: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {

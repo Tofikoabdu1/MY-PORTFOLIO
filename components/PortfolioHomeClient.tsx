@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
 import {
   CONTACT_EMAIL,
   CONTACT_ORB_IMAGE,
+  GITHUB_URL,
   HIGHLIGHTS,
+  LINKEDIN_URL,
   PROJECTS,
+  RESUME_URL,
   TIMELINE,
 } from '@/lib/portfolio-data';
 import { HeroSculptureCanvas } from '@/components/HeroSculptureCanvas';
@@ -18,11 +21,12 @@ import { SiteHeader } from '@/components/SiteHeader';
 
 export function PortfolioHomeClient() {
   const [copied, setCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState<
+    'work' | 'about' | 'skills' | 'contact' | undefined
+  >(undefined);
 
   const handleCopyEmail = useCallback(() => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(CONTACT_EMAIL).catch(() => {});
-    }
+    window.dispatchEvent(new CustomEvent('portfolio:copy-email'));
     setCopied(true);
     window.setTimeout(() => {
       setCopied(false);
@@ -30,26 +34,32 @@ export function PortfolioHomeClient() {
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-      if (e.key === 'c' || e.key === 'C') {
-        handleCopyEmail();
-      } else if (e.key === 'w' || e.key === 'W') {
-        const workEl = document.getElementById('work');
-        if (workEl) workEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleCopyEmail]);
+    const sections: Array<'about' | 'work' | 'skills' | 'contact'> = [
+      'about',
+      'work',
+      'skills',
+      'contact',
+    ];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(
+              entry.target.id as 'about' | 'work' | 'skills' | 'contact'
+            );
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   function handleSpotlightMove(e: React.MouseEvent<HTMLElement>) {
     const el = e.currentTarget;
@@ -60,6 +70,7 @@ export function PortfolioHomeClient() {
 
   function handleProjectTiltMove(e: React.MouseEvent<HTMLElement>) {
     handleSpotlightMove(e);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el = e.currentTarget;
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -76,11 +87,11 @@ export function PortfolioHomeClient() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader activeSection={activeSection} />
 
       <main id="top" className="relative z-10 min-h-screen">
         {/* 2. HERO SECTION */}
-        <section className="relative max-w-[1200px] mx-auto px-4 sm:px-8 pt-10 pb-14 sm:pt-24 sm:pb-24">
+        <section className="relative overflow-x-clip max-w-[1200px] mx-auto px-4 sm:px-8 pt-10 pb-14 sm:pt-24 sm:pb-24">
           <div
             className="pointer-events-none absolute -top-24 right-12 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl bg-gradient-to-tr from-accent-cyan via-accent-cyan-bright to-accent-teal"
             aria-hidden="true"
@@ -126,6 +137,17 @@ export function PortfolioHomeClient() {
                   <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-surface-elevated border border-outline font-label text-[11px] text-subtle">
                     C
                   </kbd>
+                </a>
+
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded bg-transparent text-subtle border border-outline font-label text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-on-surface hover:border-outline-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
+                >
+                  <FileText className="w-4 h-4" aria-hidden="true" />
+                  <span>Resume</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
 
@@ -421,7 +443,7 @@ export function PortfolioHomeClient() {
 
               <div className="flex flex-wrap items-center justify-center gap-6 pt-2">
                 <a
-                  href="https://github.com"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-label text-[12px] text-subtle hover:text-on-surface transition-colors duration-150"
@@ -430,7 +452,7 @@ export function PortfolioHomeClient() {
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-label text-[12px] text-subtle hover:text-on-surface transition-colors duration-150"
@@ -439,12 +461,12 @@ export function PortfolioHomeClient() {
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://t.me"
+                  href={RESUME_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-label text-[12px] text-subtle hover:text-on-surface transition-colors duration-150"
                 >
-                  <span>Telegram</span>
+                  <span>Resume</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>

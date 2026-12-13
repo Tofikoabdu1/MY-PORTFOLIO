@@ -1,7 +1,25 @@
 import type { Metadata } from 'next';
+import { Plus_Jakarta_Sans, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const sourceCodePro = Source_Code_Pro({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  ),
   title: 'Tofik Abdulkerim — Software Engineer',
   description:
     'Software engineer and competitive programmer crafting resilient full-stack systems, ML pipelines, and high-precision developer tools.',
@@ -10,31 +28,30 @@ export const metadata: Metadata = {
     description:
       'Software engineer and competitive programmer crafting resilient full-stack systems, ML pipelines, and high-precision developer tools.',
     type: 'website',
+    images: [
+      {
+        url: '/images/contact-orb.jpg',
+        width: 1024,
+        height: 1024,
+        alt: 'Tofik Abdulkerim — Software Engineer',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Tofik Abdulkerim — Software Engineer',
     description:
       'Software engineer and competitive programmer crafting resilient full-stack systems, ML pipelines, and high-precision developer tools.',
+    images: ['/images/contact-orb.jpg'],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`scroll-smooth dark ${plusJakarta.variable} ${sourceCodePro.variable}`}
+    >
       <body
         suppressHydrationWarning
         className="bg-surface text-on-surface font-body antialiased selection:bg-accent-cyan-bright selection:text-on-accent-cyan-bright min-h-screen"

@@ -3,61 +3,17 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { SKILL_GROUPS } from '@/lib/portfolio-data';
+import {
+  CONSTELLATION_EDGES,
+  CONSTELLATION_NODES,
+  SKILL_GROUPS,
+} from '@/lib/portfolio-data';
 
-interface MiniNode {
-  name: string;
-  projects: string;
-  x: number;
-  y: number;
-  z: number;
+function getSkillProjectsLabel(skillName: string): string {
+  const node = CONSTELLATION_NODES.find((n) => n.name === skillName);
+  if (!node || node.projects.length === 0) return 'Core stack';
+  return node.projects.map((p) => p.title).join(' · ');
 }
-
-const MINI_NODES: MiniNode[] = [
-  { name: 'Python', projects: 'Insurance Risk Analytics (ML)', x: -0.7, y: -0.4, z: 0.3 },
-  { name: 'TypeScript', projects: 'Blog Application, Project Tracker', x: 0.6, y: -0.5, z: 0.4 },
-  { name: 'C++', projects: 'Competitive Programming (ALX Award)', x: -0.8, y: 0.4, z: -0.3 },
-  { name: 'React', projects: 'Library System, Project Tracker', x: 0.2, y: 0.0, z: 0.7 },
-  { name: 'Next.js', projects: 'Blog Application', x: 0.8, y: 0.2, z: -0.2 },
-  { name: 'Node.js', projects: 'Library System, Project Tracker', x: -0.1, y: 0.6, z: 0.2 },
-  { name: 'MongoDB', projects: 'Library Management System', x: -0.4, y: 0.7, z: -0.4 },
-  { name: 'PostgreSQL', projects: 'Blog Application', x: 0.5, y: 0.6, z: -0.5 },
-  { name: 'scikit-learn', projects: 'Insurance Risk Analytics (ML)', x: -0.3, y: -0.7, z: -0.2 },
-  { name: 'Docker', projects: 'Production Deployments', x: 0.1, y: -0.6, z: -0.6 },
-];
-
-const MINI_EDGES: [number, number][] = [
-  [0, 8],
-  [0, 2],
-  [1, 3],
-  [1, 4],
-  [3, 5],
-  [5, 6],
-  [4, 7],
-  [1, 7],
-  [8, 9],
-  [5, 9],
-  [3, 4],
-];
-
-const SKILL_CONNECTIONS: Record<string, string> = {
-  Python: 'Insurance Risk Analytics (ML)',
-  TypeScript: 'Blog Application · Project Tracker',
-  'C++': 'Competitive Programming (ALX Award)',
-  JavaScript: 'Library System · Project Tracker',
-  SQL: 'Blog Application (PostgreSQL)',
-  React: 'Library System · Project Tracker',
-  'Next.js': 'Blog Application',
-  'Tailwind CSS': 'Blog Application · Project Tracker',
-  'Node.js': 'Library System · Project Tracker',
-  Express: 'Library Management System',
-  MongoDB: 'Library Management System',
-  PostgreSQL: 'Blog Application',
-  'scikit-learn': 'Insurance Risk Analytics (ML)',
-  Pandas: 'Insurance Risk Analytics (ML)',
-  Docker: 'Library System · Project Tracker',
-  Git: 'All shipped repositories',
-};
 
 export function MiniSkillsConstellation() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -132,7 +88,7 @@ export function MiniSkillsConstellation() {
       const cosY = Math.cos(angleY);
       const sinY = Math.sin(angleY);
 
-      const projected = MINI_NODES.map((n, idx) => {
+      const projected = CONSTELLATION_NODES.map((n, idx) => {
         const rx = n.x * cosY - n.z * sinY;
         const rz = n.x * sinY + n.z * cosY;
         const scale = 2.4 / (3.2 - rz);
@@ -143,7 +99,7 @@ export function MiniSkillsConstellation() {
 
       let focusIdx = -1;
       if (activeSkillRef.current) {
-        focusIdx = MINI_NODES.findIndex(
+        focusIdx = CONSTELLATION_NODES.findIndex(
           (n) => n.name === activeSkillRef.current
         );
       }
@@ -158,7 +114,8 @@ export function MiniSkillsConstellation() {
         if (found !== -1) {
           hoveredIdx = found;
           focusIdx = found;
-          setReadout(`${MINI_NODES[found].name} → ${MINI_NODES[found].projects}`);
+          const node = CONSTELLATION_NODES[found];
+          setReadout(`${node.name} → ${getSkillProjectsLabel(node.name)}`);
         } else if (hoveredIdx !== -1) {
           hoveredIdx = -1;
           if (!activeSkillRef.current) {
@@ -167,7 +124,7 @@ export function MiniSkillsConstellation() {
         }
       }
 
-      MINI_EDGES.forEach((edge) => {
+      CONSTELLATION_EDGES.forEach((edge) => {
         const a = projected[edge[0]];
         const b = projected[edge[1]];
         const active = focusIdx === edge[0] || focusIdx === edge[1];
@@ -213,7 +170,7 @@ export function MiniSkillsConstellation() {
     setActiveSkill((prev) => {
       const next = prev === skillId ? null : skillId;
       if (next) {
-        setReadout(`${next} → ${SKILL_CONNECTIONS[next] ?? 'Core stack'}`);
+        setReadout(`${next} → ${getSkillProjectsLabel(next)}`);
       } else {
         setReadout('All systems active');
       }
@@ -294,9 +251,7 @@ export function MiniSkillsConstellation() {
                         onMouseEnter={() => {
                           setActiveSkill(skill.id);
                           setReadout(
-                            `${skill.label} → ${
-                              SKILL_CONNECTIONS[skill.id] ?? 'Core stack'
-                            }`
+                            `${skill.label} → ${getSkillProjectsLabel(skill.id)}`
                           );
                         }}
                         onMouseLeave={() => {

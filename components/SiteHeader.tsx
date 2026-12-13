@@ -62,8 +62,12 @@ export function SiteHeader({ activeSection }: SiteHeaderProps) {
         <div className="flex items-center gap-2 shrink-0">
           <Link
             href="/#contact"
-            className="inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 min-h-[36px] sm:min-h-[38px] rounded-md bg-surface-card border border-outline hover:border-outline-hover font-label text-[12px] text-on-surface whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
+            className="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 min-h-[36px] sm:min-h-[38px] rounded-md bg-surface-card border border-outline hover:border-outline-hover font-label text-[12px] text-on-surface whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan-bright"
           >
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-available opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-status-available" />
+            </span>
             <span className="hidden sm:inline">Available for work</span>
             <span className="sm:hidden">Available</span>
           </Link>

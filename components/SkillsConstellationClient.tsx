@@ -338,7 +338,7 @@ export function SkillsConstellationClient() {
         {/* Main 3D Constellation + Inspector Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* 3D Constellation Viewport */}
-          <div className="hidden md:flex lg:col-span-8 relative rounded-2xl border border-outline bg-surface-card overflow-hidden min-h-[540px] flex-col justify-between p-6">
+          <div className="flex lg:col-span-8 relative rounded-2xl border border-outline bg-surface-card overflow-hidden min-h-[320px] md:min-h-[540px] flex-col justify-between p-4 sm:p-6">
             <div className="flex items-center justify-between z-10 pointer-events-none">
               <span className="font-label text-[12px] text-subtle">
                 3D NEURAL GRAPH · DRAG TO ORBIT
